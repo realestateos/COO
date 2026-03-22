@@ -1,0 +1,31 @@
+{
+  "name": "real-estate-coo",
+  "version": "1.0.0",
+  "description": "Chief Operating Officer system for real estate teams - KPI tracking and analytics",
+  "main": "heartbeat.js",
+  "scripts": {
+    "start": "node heartbeat.js",
+    "daily": "node src/reports/daily-brief.js",
+    "weekly": "node src/reports/weekly-coo.js",
+    "dashboard": "node -e \"console.log('Open src/dashboard/index.html in your browser')\"",
+    "test": "node tests/run-tests.js",
+    "seed": "node tests/seed-data.js"
+  },
+  "keywords": [
+    "real-estate",
+    "kpi",
+    "analytics",
+    "crm",
+    "lofty",
+    "coo",
+    "business-intelligence"
+  ],
+  "author": "Real Estate OS",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.3.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

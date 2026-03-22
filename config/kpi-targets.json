@@ -1,0 +1,56 @@
+{
+  "insideSales": {
+    "callsPerDay": 100,
+    "talkTimeHoursPerDay": 6,
+    "contactsPerDay": 20,
+    "appointmentsPerDay": 3,
+    "appointmentsPerWeek": 15,
+    "contactToAppointmentRate": 50,
+    "showRate": 70,
+    "slaResponseMinutes": 30,
+    "slaComplianceTarget": 90
+  },
+  "marketing": {
+    "leadsPerDay": 10,
+    "leadsPerWeek": 70,
+    "costPerLeadTarget": 50,
+    "highQualityLeadRate": 30
+  },
+  "conversion": {
+    "leadToContactRate": 25,
+    "contactToAppointmentRate": 50,
+    "appointmentToSignedRate": 40,
+    "signedToPendingRate": 80,
+    "pendingToClosedRate": 95,
+    "leadToCloseRate": 3.8,
+    "successRate": 85
+  },
+  "recruiting": {
+    "agentsPerMonth": 4,
+    "agentRetentionRate": 80,
+    "activeAgentRate": 90
+  },
+  "finance": {
+    "annualGrowthTarget": 50,
+    "monthlyGCITarget": 200000,
+    "averageDealSize": 350000,
+    "averageCommissionRate": 0.03
+  },
+  "engagement": {
+    "meetingAttendanceTarget": 80,
+    "taskCompletionTarget": 90,
+    "trainingCompletionTarget": 100
+  },
+  "customerService": {
+    "textResponseMinutes": 30,
+    "emailResponseHours": 4,
+    "callAnswerRate": 80,
+    "npsTarget": 50,
+    "reviewTarget": 4.5
+  },
+  "pipeline": {
+    "velocityDays": 45,
+    "pipelineValueTarget": 5000000,
+    "dealsPerAgentPerMonth": 2
+  }
+}
