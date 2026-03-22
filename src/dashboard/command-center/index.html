@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COO Command Center | Real Estate OS</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-building"></i>
+                    <span>COO Command</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-menu">
+                <div class="menu-section">
+                    <span class="section-title">Dashboard</span>
+                    <a href="#" class="menu-item active" data-page="executive">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Executive Overview</span>
+                    </a>
+                </div>
+                
+                <div class="menu-section">
+                    <span class="section-title">Operations</span>
+                    <a href="#" class="menu-item" data-page="inside-sales">
+                        <i class="fas fa-phone-volume"></i>
+                        <span>Inside Sales</span>
+                    </a>
+                    <a href="#" class="menu-item" data-page="pipeline">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>Pipeline</span>
+                    </a>
+                    <a href="#" class="menu-item" data-page="marketing">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>Marketing</span>
+                    </a>
+                </div>
+                
+                <div class="menu-section">
+                    <span class="section-title">Team</span>
+                    <a href="#" class="menu-item" data-page="team">
+                        <i class="fas fa-users"></i>
+                        <span>Team & Recruiting</span>
+                    </a>
+                    <a href="#" class="menu-item" data-page="leaderboards">
+                        <i class="fas fa-trophy"></i>
+                        <span>Leaderboards</span>
+                    </a>
+                </div>
+                
+                <div class="menu-section">
+                    <span class="section-title">Finance</span>
+                    <a href="#" class="menu-item" data-page="finance">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Finance</span>
+                    </a>
+                    <a href="#" class="menu-item" data-page="forecasting">
+                        <i class="fas fa-crystal-ball"></i>
+                        <span>Forecasting</span>
+                    </a>
+                </div>
+                
+                <div class="menu-section">
+                    <span class="section-title">Service</span>
+                    <a href="#" class="menu-item" data-page="customer-service">
+                        <i class="fas fa-headset"></i>
+                        <span>Customer Service</span>
+                    </a>
+                    <a href="#" class="menu-item" data-page="alerts">
+                        <i class="fas fa-bell"></i>
+                        <span>Alerts Center</span>
+                        <span class="badge" id="alert-count">3</span>
+                    </a>
+                </div>
+                
+                <div class="menu-section">
+                    <span class="section-title">System</span>
+                    <a href="#" class="menu-item" data-page="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">COO</div>
+                    <div class="user-details">
+                        <span class="user-name">Command Center</span>
+                        <span class="user-role">Operations</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search leads, agents, deals...">
+                </div>
+                
+                <div class="top-bar-actions">
+                    <button class="icon-btn" id="refresh-btn" title="Refresh Data">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button class="icon-btn" id="notifications-btn" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-dot"></span>
+                    </button>
+                    <button class="btn-primary" id="export-btn">
+                        <i class="fas fa-download"></i>
+                        Export Report
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Page Content -->
+            <div class="page-content" id="page-content">
+                <!-- Executive Overview Page -->
+                <div class="page active" id="page-executive">
+                    <div class="page-header">
+                        <h1>Executive Overview</h1>
+                        <span class="timestamp">Last updated: <span id="last-updated">Just now</span></span>
+                    </div>
+                    
+                    <!-- Overall Score Card -->
+                    <div class="score-banner">
+                        <div class="overall-score">
+                            <div class="score-circle" id="overall-score-circle">
+                                <span class="score-value" id="overall-score">78</span>
+                                <span class="score-label">Overall Score</span>
+                            </div>
+                            <div class="score-status">
+                                <h2 id="status-title">Operations On Track</h2>
+                                <p id="status-desc">2 areas need attention - see alerts below</p>
+                            </div>
+                        </div>
+                        <div class="score-trend">
+                            <span class="trend-label">vs Last Week</span>
+                            <span class="trend-value up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span id="trend-value">+5.2%</span>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <!-- KPI Cards Grid -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card calls">
+                            <div class="kpi-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <span class="kpi-label">Calls Made</span>
+                                <span class="kpi-value" id="kpi-calls">847</span>
+                                <div class="kpi-target">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 85%"></div>
+                                    </div>
+                                    <span class="target-text">85% of 1,000 target</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="kpi-card appointments">
+                            <div class="kpi-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <span class="kpi-label">Appointments Set</span>
+                                <span class="kpi-value" id="kpi-appointments">18</span>
+                                <div class="kpi-target">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill warning" style="width: 60%"></div>
+                                    </div>
+                                    <span class="target-text">60% of 30 target</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="kpi-card pipeline">
+                            <div class="kpi-icon">
+                                <i class="fas fa-hand-holding-usd"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <span class="kpi-label">Pipeline Value</span>
+                                <span class="kpi-value" id="kpi-pipeline">$4.2M</span>
+                                <div class="kpi-target">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill success" style="width: 105%"></div>
+                                    </div>
+                                    <span class="target-text">105% of $4M target</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="kpi-card gci">
+                            <div class="kpi-icon">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <span class="kpi-label">GCI This Week</span>
+                                <span class="kpi-value" id="kpi-gci">$127K</span>
+                                <div class="kpi-target">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 78%"></div>
+                                    </div>
+                                    <span class="target-text">78% of $163K target</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="kpi-card leads">
+                            <div class="kpi-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <span class="kpi-label">New Leads</span>
+                                <span class="kpi-value" id="kpi-leads">67</span>
+                                <div class="kpi-target">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill success" style="width: 112%"></div>
+                                    </div>
+                                    <span class="target-text">112% of 60 target</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="kpi-card sla">
+                            <div class="kpi-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <span class="kpi-label">SLA Compliance</span>
+                                <span class="kpi-value" id="kpi-sla">87%</span>
+                                <div class="kpi-target">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill danger" style="width: 87%"></div>
+                                    </div>
+                                    <span class="target-text">Below 90% target</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Charts Section -->
+                    <div class="charts-row">
+                        <div class="chart-card large">
+                            <div class="chart-header">
+                                <h3>Performance Trends</h3>
+                                <div class="chart-actions">
+                                    <button class="chart-filter active">7 Days</button>
+                                    <button class="chart-filter">30 Days</button>
+                                    <button class="chart-filter">90 Days</button>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="trends-chart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Conversion Funnel</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="funnel-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Alerts Feed -->
+                    <div class="alerts-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Active Alerts</h3>
+                            <a href="#" class="view-all" data-page="alerts">View All</a>
+                        </div>
+                        <div class="alerts-list" id="alerts-list">
+                            <div class="alert-item critical">
+                                <div class="alert-icon"><i class="fas fa-fire"></i></div>
+                                <div class="alert-content">
+                                    <h4>SLA Breach Detected</h4>
+                                    <p>5 leads outside response time SLA</p>
+                                    <span class="alert-time">2 minutes ago</span>
+                                </div>
+                                <button class="btn-acknowledge">Acknowledge</button>
+                            </div>
+                            <div class="alert-item warning">
+                                <div class="alert-icon"><i class="fas fa-exclamation-circle"></i></div>
+                                <div class="alert-content">
+                                    <h4>ISA Call Volume Low</h4>
+                                    <p>Call volume 15% below target</p>
+                                    <span class="alert-time">15 minutes ago</span>
+                                </div>
+                                <button class="btn-acknowledge">Acknowledge</button>
+                            </div>
+                            <div class="alert-item info">
+                                <div class="alert-icon"><i class="fas fa-info-circle"></i></div>
+                                <div class="alert-content">
+                                    <h4>High-Value Lead</h4>
+                                    <p>New $1.2M lead from Zillow</p>
+                                    <span class="alert-time">1 hour ago</span>
+                                </div>
+                                <button class="btn-acknowledge">Dismiss</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Today's Priorities -->
+                    <div class="priorities-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-tasks"></i> Today's Priorities</h3>
+                        </div>
+                        <div class="priorities-list">
+                            <div class="priority-item high">
+                                <div class="priority-checkbox">
+                                    <input type="checkbox" id="p1">
+                                    <label for="p1"></label>
+                                </div>
+                                <span class="priority-text">Contact all leads outside SLA immediately</span>
+                                <span class="priority-badge high">High</span>
+                            </div>
+                            <div class="priority-item medium">
+                                <div class="priority-checkbox">
+                                    <input type="checkbox" id="p2">
+                                    <label for="p2"></label>
+                                </div>
+                                <span class="priority-text">Coach ISAs on appointment setting scripts</span>
+                                <span class="priority-badge medium">Medium</span>
+                            </div>
+                            <div class="priority-item low">
+                                <div class="priority-checkbox">
+                                    <input type="checkbox" id="p3">
+                                    <label for="p3"></label>
+                                </div>
+                                <span class="priority-text">Review weekly marketing spend vs lead flow</span>
+                                <span class="priority-badge low">Low</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

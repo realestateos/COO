@@ -1,12 +1,19 @@
 {
   "name": "real-estate-coo",
-  "version": "1.0.0",
-  "description": "Chief Operating Officer system for real estate teams - KPI tracking and analytics",
-  "main": "heartbeat.js",
+  "version": "2.0.0",
+  "description": "Chief Operating Officer system for real estate teams - KPI tracking, analytics, and production automation",
+  "main": "src/server/index.js",
   "scripts": {
-    "start": "node heartbeat.js",
+    "start": "node src/server/index.js",
+    "server": "node src/server/index.js",
+    "webhook": "node src/server/webhook.js",
+    "api": "node src/server/api.js",
     "daily": "node src/reports/daily-brief.js",
     "weekly": "node src/reports/weekly-coo.js",
+    "export": "node src/reports/export.js",
+    "forecast": "node src/analytics/forecast.js",
+    "wellness": "node src/analytics/wellness.js",
+    "scoring": "node src/analytics/scoring.js",
     "dashboard": "node -e \"console.log('Open src/dashboard/index.html in your browser')\"",
     "test": "node tests/run-tests.js",
     "seed": "node tests/seed-data.js"
@@ -18,12 +25,20 @@
     "crm",
     "lofty",
     "coo",
-    "business-intelligence"
+    "business-intelligence",
+    "forecasting",
+    "automation"
   ],
   "author": "Real Estate OS",
   "license": "MIT",
   "dependencies": {
-    "dotenv": "^16.3.1"
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "xlsx": "^0.18.5"
+  },
+  "optionalDependencies": {
+    "@sendgrid/mail": "^7.7.0",
+    "twilio": "^4.19.0"
   },
   "engines": {
     "node": ">=18.0.0"
